@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Top Bar -->
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">SENI TARI</span>
@@ -25,7 +24,6 @@
   </header>
 
   <main class="container">
-    <!-- ==================== 1. HALAMAN SAMPUL (COVER PAGE) ==================== -->
     <section id="viewCover" class="card cover-card">
       <div class="cover-media">
         <img
@@ -71,21 +69,11 @@
           <div class="form-row">
             <div class="form-group">
               <label for="studentName">Nama Lengkap Siswa <span class="req">*</span></label>
-              <input
-                type="text"
-                id="studentName"
-                placeholder="Contoh: Aulia Rahma"
-                autocomplete="off"
-              />
+              <input type="text" id="studentName" placeholder="Contoh: Aulia Rahma" autocomplete="off" />
             </div>
             <div class="form-group">
               <label for="studentClass">Kelas / Nomor Absen <span class="req">*</span></label>
-              <input
-                type="text"
-                id="studentClass"
-                placeholder="Contoh: VIII-B / 07"
-                autocomplete="off"
-              />
+              <input type="text" id="studentClass" placeholder="Contoh: VIII-B / 07" autocomplete="off" />
             </div>
           </div>
 
@@ -105,7 +93,6 @@
       </div>
     </section>
 
-    <!-- ==================== 2. HALAMAN PENGERJAAN SOAL ==================== -->
     <section id="viewQuiz" class="hidden">
       <div class="quiz-header card">
         <div>
@@ -123,16 +110,13 @@
         </div>
       </div>
 
-      <!-- Navigasi Nomor Cepat -->
       <div class="card nav-card">
         <span class="nav-label">Navigasi Nomor:</span>
         <div id="questionNav" class="question-nav"></div>
       </div>
 
-      <!-- Daftar Soal -->
       <div id="questionsContainer" class="questions-list"></div>
 
-      <!-- Tombol Kumpulkan -->
       <div class="card submit-card">
         <p class="submit-note">Pastikan seluruh nomor telah diperiksa sebelum mengumpulkan jawaban.</p>
         <button id="btnSubmitQuiz" type="button" class="btn btn-primary btn-lg">
@@ -141,7 +125,6 @@
       </div>
     </section>
 
-    <!-- ==================== 3. HALAMAN HASIL & PEMBAHASAN SISWA ==================== -->
     <section id="viewResult" class="hidden">
       <div class="card result-summary">
         <span class="pill">Hasil Evaluasi</span>
@@ -184,7 +167,6 @@
       <div id="reviewContainer" class="questions-list"></div>
     </section>
 
-    <!-- ==================== 4. HALAMAN DASHBOARD GURU ==================== -->
     <section id="viewTeacher" class="hidden">
       <div class="card">
         <div class="teacher-head">
@@ -198,7 +180,6 @@
           </button>
         </div>
 
-        <!-- Ringkasan Statistik Kelas -->
         <div class="teacher-stats">
           <div class="t-stat">
             <span class="t-stat-k">Total Peserta</span>
@@ -214,7 +195,6 @@
           </div>
         </div>
 
-        <!-- Pengaturan Cloud Sync (Google Apps Script / Webhook untuk GitHub Pages) -->
         <details class="sync-config">
           <summary>Pengaturan Sinkronisasi Online (Opsional untuk Rekap Lintas HP/Perangkat)</summary>
           <div class="sync-config-body">
@@ -223,11 +203,7 @@
               Agar nilai dari seluruh HP siswa otomatis masuk ke satu tabel guru, tempelkan URL Web App <strong>Google Apps Script</strong> (Google Sheets) di bawah ini:
             </p>
             <div class="sync-input-row">
-              <input
-                type="url"
-                id="webhookUrlInput"
-                placeholder="https://script.google.com/macros/s/XXXXX/exec"
-              />
+              <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/XXXXX/exec" />
               <button id="btnSaveWebhook" type="button" class="btn btn-primary">Simpan URL</button>
               <button id="btnRefreshCloud" type="button" class="btn btn-outline">Muat Ulang Data</button>
             </div>
@@ -261,24 +237,14 @@ function doGet() {
           </div>
         </details>
 
-        <!-- Toolbar Tabel -->
         <div class="table-toolbar">
-          <input
-            type="search"
-            id="searchStudent"
-            placeholder="Cari nama atau kelas siswa..."
-          />
+          <input type="search" id="searchStudent" placeholder="Cari nama atau kelas siswa..." />
           <div class="toolbar-btns">
-            <button id="btnExportCsv" type="button" class="btn btn-primary">
-              Unduh Rekap Excel (.CSV)
-            </button>
-            <button id="btnClearRecords" type="button" class="btn btn-danger">
-              Hapus Data Lokal
-            </button>
+            <button id="btnExportCsv" type="button" class="btn btn-primary">Unduh Rekap Excel (.CSV)</button>
+            <button id="btnClearRecords" type="button" class="btn btn-danger">Hapus Data Lokal</button>
           </div>
         </div>
 
-        <!-- Tabel Rekap Nilai -->
         <div class="table-responsive">
           <table class="data-table">
             <thead>
@@ -304,18 +270,12 @@ function doGet() {
     </section>
   </main>
 
-  <!-- Modal PIN Guru -->
   <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-card">
       <h3 id="pinModalTitle">Masuk Mode Guru</h3>
       <p>Masukkan PIN Guru untuk mengakses rekapitulasi nilai siswa (PIN default: <strong>1234</strong>).</p>
       <div>
-        <input
-          type="password"
-          id="teacherPinInput"
-          placeholder="Masukkan PIN..."
-          maxlength="12"
-        />
+        <input type="password" id="teacherPinInput" placeholder="Masukkan PIN..." maxlength="12" />
         <p id="pinError" class="error-text hidden">PIN salah. Silakan coba lagi.</p>
         <div class="modal-actions">
           <button type="button" id="btnCancelPin" class="btn btn-outline">Batal</button>
@@ -326,7 +286,6 @@ function doGet() {
   </div>
 
   <script>
-    // ==================== BANK SOAL & KUNCI JAWABAN ====================
     const QUESTIONS = [
       {
         number: 1,
@@ -440,9 +399,8 @@ function doGet() {
       }
     ];
 
-    // ==================== KONFIGURASI & STATE ====================
-    const QUIZ_DURATION_SECONDS = 60 * 60; // 60 menit
-    const TEACHER_PIN = "1234"; // Ubah PIN di sini jika diperlukan
+    const QUIZ_DURATION_SECONDS = 60 * 60;
+    const TEACHER_PIN = "1234";
     const STORAGE_KEY_RECORDS = "tari_quiz_records_v1";
     const STORAGE_KEY_WEBHOOK = "tari_quiz_webhook_v1";
 
@@ -454,7 +412,6 @@ function doGet() {
     let isSubmitted = false;
     let cachedTeacherRecords = [];
 
-    // ==================== NAVIGASI HALAMAN ====================
     function showView(sectionId) {
       const sections = ["viewCover", "viewQuiz", "viewResult", "viewTeacher"];
       sections.forEach(function (id) {
@@ -466,7 +423,6 @@ function doGet() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==================== TIMER 60 MENIT ====================
     function formatTime(totalSec) {
       const mins = Math.floor(totalSec / 60);
       const secs = totalSec % 60;
@@ -515,7 +471,6 @@ function doGet() {
       }
     }
 
-    // ==================== RENDER SOAL ====================
     function renderQuiz() {
       const questionNavEl = document.getElementById("questionNav");
       const questionsContainer = document.getElementById("questionsContainer");
@@ -598,7 +553,6 @@ function doGet() {
       document.getElementById("progressFill").style.width = pct + "%";
     }
 
-    // ==================== MULAI LATIHAN ====================
     function handleStartQuiz() {
       const nameInput = document.getElementById("studentName");
       const classInput = document.getElementById("studentClass");
@@ -628,7 +582,6 @@ function doGet() {
       startTimer();
     }
 
-    // ==================== KUMPULKAN & PENILAIAN ====================
     function handleManualSubmit() {
       const answeredCount = Object.keys(userAnswers).length;
       if (answeredCount < QUESTIONS.length) {
@@ -758,7 +711,6 @@ function doGet() {
       showView("viewCover");
     }
 
-    // ==================== STORAGE HELPER ====================
     function safeGetStorage(key) {
       try {
         return localStorage.getItem(key);
@@ -770,9 +722,7 @@ function doGet() {
     function safeSetStorage(key, val) {
       try {
         localStorage.setItem(key, val);
-      } catch (e) {
-        console.warn("Penyimpanan lokal dibatasi browser:", e);
-      }
+      } catch (e) {}
     }
 
     function safeRemoveStorage(key) {
@@ -795,7 +745,6 @@ function doGet() {
       safeSetStorage(STORAGE_KEY_RECORDS, JSON.stringify(existing));
     }
 
-    // ==================== MODE GURU & MODAL PIN ====================
     function openPinModal() {
       const pinError = document.getElementById("pinError");
       const pinInput = document.getElementById("teacherPinInput");
@@ -857,9 +806,7 @@ function doGet() {
             renderTeacherTable(cachedTeacherRecords);
             return;
           }
-        } catch (err) {
-          console.warn("Gagal memuat data cloud, menggunakan data lokal.", err);
-        }
+        } catch (err) {}
       }
 
       cachedTeacherRecords = localData;
@@ -970,7 +917,6 @@ function doGet() {
       }
     }
 
-    // ==================== INISIALISASI EVENT LISTENER ====================
     document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("btnStartQuiz").addEventListener("click", handleStartQuiz);
       document.getElementById("btnTeacherMode").addEventListener("click", openPinModal);
